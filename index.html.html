@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Check</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: black;
+    color: #00ff00;
+    font-family: monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#box {
+    text-align: center;
+    font-size: 28px;
+}
+
+.warning {
+    color: red;
+    animation: blink 0.5s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div id="box">
+    <div class="warning">⚠ SYSTEM ERROR ⚠</div>
+    <p id="text">Checking device...</p>
+    <h1 id="timer">5</h1>
+</div>
+
+<script>
+
+let time = 5;
+
+const messages = [
+    "Scanning files...",
+    "Checking memory...",
+    "Loading security...",
+    "Almost done..."
+];
+
+document.getElementById("timer").textContent = time;
+
+const timer = setInterval(() => {
+
+    document.getElementById("timer").textContent = time;
+
+    document.getElementById("text").textContent =
+        messages[Math.floor(Math.random() * messages.length)];
+
+    time--;
+
+    if (time < 0) {
+
+        clearInterval(timer);
+
+        document.getElementById("box").innerHTML = `
+            <div class="warning">⚠ ACCESS DENIED ⚠</div>
+            <h1 style="color:red;">تم اختراقك بنجاح</h1>
+            <p style="color:white;">This is only a prank page.</p>
+        `;
+    }
+
+}, 1000);
+
+</script>
+
+</body>
+</html>
